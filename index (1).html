@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DersPusulası | Verimli Çalış</title>
+<style>
+:root{--green:#16865b;--deep:#123b32;--mint:#e7f7ed;--bg:#f5f8f7;--text:#182b26;--muted:#71817b;--border:#e0e9e5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input{font:inherit}button{border:0;border-radius:12px;background:var(--green);color:white;padding:11px 16px;cursor:pointer;font-weight:650}button:hover{filter:brightness(.95)}button.secondary{background:#e8efec;color:var(--deep)}.layout{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.side{background:linear-gradient(160deg,#123b32,#092e28);color:white;padding:26px 18px;display:flex;flex-direction:column;gap:24px}.brand{text-align:center;padding:10px}.compass{font-size:46px}.brand h2{margin:0;font-size:24px}.brand p{color:#d0e7dd;margin:8px 0}.nav{display:grid;gap:8px}.nav button{text-align:left;background:transparent;color:#e7f4ee;padding:12px}.nav button.active,.nav button:hover{background:#287e5b}.quote{margin-top:auto;text-align:center;color:#cbe6da;font-style:italic}.main{padding:26px clamp(16px,3vw,40px);max-width:1500px;width:100%;margin:auto}.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.header h1{font-size:24px;margin:0}.header p{color:var(--muted);margin:4px 0}.top{display:grid;grid-template-columns:1.8fr .9fr;gap:18px}.hero{border:1px solid #d7eee0;background:linear-gradient(120deg,#dff6e8,#f3fff7);border-radius:22px;padding:26px;display:flex;align-items:center;justify-content:space-between;min-height:220px;overflow:hidden}.hero h2{font-size:clamp(25px,3vw,40px);line-height:1.15;margin:0 0 12px}.hero h2 span{color:var(--green)}.hero p{max-width:420px;margin:0;color:#37564a}.hero-art{font-size:110px;filter:drop-shadow(0 8px 10px #7aa88b55)}.metrics{display:grid;gap:12px}.metric,.panel{background:white;border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 2px 8px #18352a05}.metric{display:flex;align-items:center;gap:14px}.metric-icon{width:45px;height:45px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:22px}.metric small{display:block;color:var(--muted)}.metric strong{font-size:20px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.panel h3{margin:0 0 14px;font-size:18px}.timer-wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.clock{width:190px;height:190px;border-radius:50%;border:12px solid #dcece4;border-top-color:var(--green);display:grid;place-items:center;text-align:center;margin:5px auto}.clock strong{font-size:39px;display:block}.clock small{color:var(--muted)}.timer-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.tip{flex:1;min-width:150px;background:var(--mint);padding:16px;border-radius:16px;color:#245642}.chart{height:190px;display:flex;align-items:end;justify-content:space-around;gap:12px;border-bottom:1px solid var(--border);padding:15px 6px 0;margin-top:8px}.bar-wrap{flex:1;text-align:center;display:flex;flex-direction:column;justify-content:end;height:100%;gap:7px}.bar{background:linear-gradient(#49b783,#16865b);border-radius:9px 9px 3px 3px;min-height:5px}.bar-wrap small{color:var(--muted);font-size:12px}.lower{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:18px;margin-top:18px}.task{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f0f3f2}.task input{accent-color:var(--green);width:18px;height:18px}.task span{flex:1}.task.done span{text-decoration:line-through;color:var(--muted)}.addtask{display:flex;gap:8px;margin-top:12px}.addtask input{min-width:0;flex:1;padding:10px;border:1px solid var(--border);border-radius:10px}.tests{background:#e9f6ef}.breaks{display:grid;gap:8px}.breaks button{background:white;color:var(--deep);text-align:left;border:1px solid var(--border)}.small{font-size:13px;color:var(--muted)}.page{display:none}.page.show{display:block}.quiz-question{margin:14px 0;padding:14px;background:#f5f9f7;border-radius:14px}.quiz-question label{display:block;padding:6px;cursor:pointer}.quiz-question input{accent-color:var(--green)}.result{margin-top:12px;padding:15px;background:var(--mint);border-radius:12px;display:none}.settings-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)}
+@media(max-width:1000px){.top{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(3,1fr)}.lower{grid-template-columns:1fr 1fr}.lower .panel:last-child{grid-column:1/-1}}@media(max-width:700px){.layout{grid-template-columns:1fr}.side{padding:12px;gap:10px}.brand{padding:5px}.compass{font-size:30px}.brand h2{font-size:19px}.brand p,.quote{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.main{padding:16px}.header h1{font-size:20px}.hero{padding:20px}.hero-art{font-size:65px}.metrics{grid-template-columns:1fr}.grid2,.lower{grid-template-columns:1fr}.lower .panel:last-child{grid-column:auto}.timer-wrap{justify-content:center}.tip{width:100%}}
+
+/* Üyelik ekranı: mevcut DersPusulası renkleri ve tipografisi korunur. */
+.layout{display:none}
+.layout.authenticated{display:grid}
+.auth-screen{min-height:100vh;display:grid;place-items:center;padding:34px 18px;background:var(--bg)}
+.auth-shell{width:min(100%,1040px);display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:stretch}
+.auth-intro{border:1px solid #d7eee0;background:linear-gradient(145deg,#dff6e8,#f3fff7);border-radius:22px;padding:clamp(25px,4vw,46px);display:flex;flex-direction:column;justify-content:center;min-height:530px}
+.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:36px;color:var(--deep)}
+.auth-brand .compass{font-size:42px;line-height:1}
+.auth-brand strong{font-size:24px;display:block}
+.auth-brand small{color:#527365}
+.auth-intro h1{font-size:clamp(29px,4vw,43px);line-height:1.15;margin:0 0 14px;color:var(--deep)}
+.auth-intro h1 span{color:var(--green)}
+.auth-intro>p{max-width:430px;color:#37564a;margin:0}
+.auth-benefits{display:grid;gap:12px;margin-top:28px;color:#245642}
+.auth-benefits div{display:flex;gap:10px;align-items:center}
+.auth-illustration{font-size:62px;margin-top:30px;letter-spacing:5px}
+.auth-card{background:white;border:1px solid var(--border);border-radius:22px;padding:clamp(22px,3vw,36px);box-shadow:0 8px 30px #18352a0a;display:flex;flex-direction:column;justify-content:center}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f0f5f2;padding:5px;border-radius:13px;margin-bottom:24px}
+.auth-tabs button{background:transparent;color:var(--muted);padding:10px;border-radius:10px}
+.auth-tabs button.active{background:white;color:var(--deep);box-shadow:0 1px 5px #18352a12}
+.auth-panel h2{margin:0 0 6px;font-size:25px;color:var(--deep)}
+.auth-subtitle{margin:0 0 20px;color:var(--muted);font-size:14px}
+.auth-field{display:grid;gap:6px;margin:13px 0}
+.auth-field label{font-weight:650;font-size:13px;color:#38564b}
+.auth-field input,.auth-field select{width:100%;border:1px solid var(--border);border-radius:11px;padding:12px 13px;background:#fff;color:var(--text);outline:none}
+.auth-field input:focus,.auth-field select:focus{border-color:var(--green);box-shadow:0 0 0 3px #16865b19}
+.auth-submit{width:100%;margin-top:8px;padding:13px}
+.auth-switch{text-align:center;color:var(--muted);font-size:13px;margin:18px 0 0}
+.auth-switch button{padding:0;background:transparent;color:var(--green);font-weight:750}
+.auth-notice{display:none;padding:11px 13px;border-radius:11px;margin:12px 0;font-size:13px;background:#fff4e5;color:#89520b;border:1px solid #f4dfbd}
+.auth-notice.success{background:var(--mint);color:#245642;border-color:#d2ecdc}
+.auth-privacy{font-size:11px;line-height:1.5;color:var(--muted);margin:16px 0 0}
+.account-actions{display:flex;align-items:center;gap:12px;color:var(--muted)}
+.account-actions button{padding:8px 12px;font-size:13px}
+@media(max-width:760px){.auth-shell{grid-template-columns:1fr;max-width:500px}.auth-intro{min-height:auto;padding:22px}.auth-brand{margin-bottom:20px}.auth-intro h1{font-size:30px}.auth-benefits{grid-template-columns:1fr 1fr;margin-top:18px}.auth-illustration{display:none}}
+@media(max-width:420px){.auth-screen{padding:14px}.auth-intro,.auth-card{border-radius:17px}.auth-benefits{grid-template-columns:1fr}.account-actions{gap:6px}.account-actions button{padding:7px 9px}}
+
+</style></head><body>
+<section class="auth-screen" id="authScreen" aria-label="DersPusulası üyelik ekranı">
+  <div class="auth-shell">
+    <div class="auth-intro">
+      <div class="auth-brand"><span class="compass">🧭</span><div><strong>DersPusulası</strong><small>Daha verimli çalışmanın yönünü bul.</small></div></div>
+      <h1>Odaklan, Plan Yap.<br><span>Başar!</span></h1>
+      <p>Çalışma alışkanlıklarını takip et, hedeflerini planla ve öğrenme yolculuğundaki gelişimini keşfet.</p>
+      <div class="auth-benefits"><div>✓ Günlük çalışma takibi</div><div>✓ Pomodoro zamanlayıcısı</div><div>✓ Odaklanma değerlendirmesi</div><div>✓ Kişisel gelişim istatistikleri</div></div>
+      <div class="auth-illustration" aria-hidden="true">🎯 📚 🌱</div>
+    </div>
+    <div class="auth-card">
+      <div class="auth-tabs" role="tablist" aria-label="Üyelik işlemi">
+        <button type="button" class="active" id="loginTab" aria-selected="true">Giriş Yap</button>
+        <button type="button" id="signupTab" aria-selected="false">Üye Ol</button>
+      </div>
+      <div class="auth-notice" id="authNotice" role="status" aria-live="polite"></div>
+      <form class="auth-panel" id="loginPanel">
+        <h2>Tekrar hoş geldin!</h2><p class="auth-subtitle">Hesabına giriş yap ve kaldığın yerden devam et.</p>
+        <div class="auth-field"><label for="loginEmail">E-posta</label><input id="loginEmail" type="email" autocomplete="username" placeholder="ornek@eposta.com" required></div>
+        <div class="auth-field"><label for="loginPassword">Şifre</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Şifreni gir" required></div>
+        <button class="auth-submit" type="submit">Giriş Yap →</button>
+        <p class="auth-switch">Henüz hesabın yok mu? <button type="button" id="goSignup">Üye Ol</button></p>
+      </form>
+      <form class="auth-panel" id="signupPanel" style="display:none">
+        <h2>Aramıza katıl!</h2><p class="auth-subtitle">Kendi çalışma alanını oluşturmak için bilgilerini gir.</p>
+        <div class="auth-field"><label for="signupName">Adın</label><input id="signupName" type="text" maxlength="40" autocomplete="given-name" placeholder="Adın" required></div>
+        <div class="auth-field"><label for="signupEmail">E-posta</label><input id="signupEmail" type="email" maxlength="120" autocomplete="email" placeholder="ornek@eposta.com" required></div>
+        <div class="auth-field"><label for="signupGrade">Sınıfın</label><select id="signupGrade" required><option value="" selected disabled>Sınıfını seç</option><option>9. Sınıf</option><option>10. Sınıf</option><option>11. Sınıf</option><option>12. Sınıf</option><option>Diğer</option></select></div>
+        <div class="auth-field"><label for="signupPassword">Şifre (en az 8 karakter)</label><input id="signupPassword" type="password" minlength="8" autocomplete="new-password" placeholder="En az 8 karakter" required></div>
+        <div class="auth-field"><label for="signupConfirm">Şifreyi tekrar gir</label><input id="signupConfirm" type="password" minlength="8" autocomplete="new-password" placeholder="Şifreni tekrar gir" required></div>
+        <button class="auth-submit" type="submit">Hesap Oluştur →</button>
+        <p class="auth-switch">Zaten hesabın var mı? <button type="button" id="goLogin">Giriş Yap</button></p>
+      </form>
+      <p class="auth-privacy">Önemli: Bu, GitHub Pages üzerinde çalışan yerel bir demo üyelik sistemidir. Hesap bilgileri yalnızca bu tarayıcıda saklanır; gerçek, çok kullanıcılı ve güvenli hesap sistemi değildir. Deneme sırasında gerçek şifreni veya özel bilgilerini kullanma.</p>
+    </div>
+  </div>
+</section>
+<div class="layout" id="appLayout"><aside class="side"><div class="brand"><div class="compass">🧭</div><h2>DersPusulası</h2><p>“Daha verimli çalışmanın yönünü bul.”</p></div><nav class="nav"><button class="active" data-page="home">⌂ Ana Sayfa</button><button data-page="pomodoro">◷ Pomodoro</button><button data-page="tracking">☑ Çalışma Takibi</button><button data-page="focus">◎ Odaklanma Testi</button><button data-page="stats">▥ İstatistikler</button><button data-page="settings">⚙ Ayarlar</button></nav><div class="quote">“Küçük adımlar, büyük başarılar getirir.”</div></aside><main class="main"><div class="header"><div><h1 id="greeting">Merhaba! 👋</h1><p>Bugünün hedeflerine birlikte ulaşalım.</p></div><div class="account-actions"><span id="accountLabel">🌱</span><button class="secondary" type="button" id="logoutBtn">Çıkış Yap</button></div></div>
+<section class="page show" id="home"><div class="top"><div class="hero"><div><h2>Odaklan, Plan Yap.<br><span>Başar!</span></h2><p>DersPusulası ile çalışma alışkanlıklarını takip et, hedeflerine daha kolay ulaş.</p></div><div class="hero-art">🎯📚</div></div><div class="metrics"><div class="metric"><div class="metric-icon">◷</div><div><small>Bugünkü çalışma</small><strong id="todayMetric">0 dk</strong></div></div><div class="metric"><div class="metric-icon">🏆</div><div><small>Bu hafta toplam</small><strong id="weekMetric">0 dk</strong></div></div><div class="metric"><div class="metric-icon">🔥</div><div><small>Odak skoru</small><strong id="scoreMetric">— / 100</strong></div></div></div></div>
+<div class="grid2"><div class="panel"><h3>🍅 Pomodoro Zamanlayıcısı</h3><div class="timer-wrap"><div><div class="clock"><div><strong id="clock">25:00</strong><small id="timerLabel">Çalışma zamanı</small></div></div><div class="timer-controls"><button id="start">▶ Başlat</button><button class="secondary" id="pause">Ⅱ Duraklat</button><button class="secondary" id="reset">↻ Sıfırla</button></div></div><p class="small" style="text-align:center">25 dakika odaklı çalışma · 5 dakika mola</p></div><div class="panel"><h3>📊 Haftalık çalışma</h3><div class="chart" id="chart"></div><p class="small">Tamamlanan Pomodoro oturumlarından hesaplanır.</p></div></div>
+<div class="lower"><div class="panel tests"><h3>🧠 Odaklanma Testi</h3><p>Dikkat alışkanlıklarını değerlendir, kendini keşfet.</p><button onclick="showPage('focus')">Teste Başla →</button></div><div class="panel"><h3>📅 Günlük Çalışma Takibi</h3><div id="tasks"></div><div class="addtask"><input id="taskInput" placeholder="Yeni çalışma hedefi..."><button id="addTask">Ekle</button></div><p class="small" id="taskSummary"></p></div><div class="panel"><h3>☕ Mola önerileri</h3><div class="breaks"><button onclick="breakTip('5 dakika boyunca ayağa kalkıp esneme hareketleri yap.')">🧘 Esneme hareketleri</button><button onclick="breakTip('Kısa bir yürüyüş yap ve gözlerini ekrandan uzaklaştır.')">🚶 Kısa yürüyüş</button><button onclick="breakTip('Bir bardak su iç ve birkaç derin nefes al.')">💧 Su iç, nefes al</button></div><p id="breakMessage" class="small"></p></div></div></section>
+<section class="page" id="pomodoro"><div class="panel"><h2>🍅 Pomodoro Zamanlayıcısı</h2><p>Çalışma ve mola sürelerini yönet. Her tamamlanan çalışma oturumu çalışma istatistiklerine eklenir.</p><div class="clock"><div><strong id="clock2">25:00</strong><small id="timerLabel2">Çalışma zamanı</small></div></div><div class="timer-controls"><button id="start2">▶ Başlat</button><button class="secondary" id="pause2">Ⅱ Duraklat</button><button class="secondary" id="reset2">↻ Sıfırla</button></div><div class="settings-row"><span>Çalışma süresi</span><select id="workDuration"><option value="25">25 dakika</option><option value="40">40 dakika</option><option value="50">50 dakika</option></select></div><div class="settings-row"><span>Mola süresi</span><select id="breakDuration"><option value="5">5 dakika</option><option value="10">10 dakika</option><option value="15">15 dakika</option></select></div></div></section>
+<section class="page" id="tracking"><div class="panel"><h2>☑ Çalışma Takibi</h2><p>Günlük hedeflerini ekle, tamamladıklarını işaretle.</p><div id="tasks2"></div><div class="addtask"><input id="taskInput2" placeholder="Yeni çalışma hedefi..."><button id="addTask2">Ekle</button></div><p id="taskSummary2" class="small"></p></div></section>
+<section class="page" id="focus"><div class="panel"><h2>🧠 Odaklanma Alışkanlıkları Testi</h2><p>Bu kısa öz değerlendirme, çalışma alışkanlıkların hakkında farkındalık kazanman için hazırlanmıştır. Klinik bir test değildir.</p><form id="quiz"><div class="quiz-question"><strong>1. Çalışırken telefon bildirimleri dikkatini ne sıklıkla dağıtır?</strong><label><input name="q1" value="0" type="radio" required> Çok sık</label><label><input name="q1" value="1" type="radio"> Bazen</label><label><input name="q1" value="2" type="radio"> Nadiren</label></div><div class="quiz-question"><strong>2. Çalışmaya başlamadan önce hedef belirler misin?</strong><label><input name="q2" value="2" type="radio" required> Genellikle</label><label><input name="q2" value="1" type="radio"> Bazen</label><label><input name="q2" value="0" type="radio"> Pek belirlemem</label></div><div class="quiz-question"><strong>3. Planladığın çalışma süresini tamamlayabilir misin?</strong><label><input name="q3" value="2" type="radio" required> Çoğunlukla</label><label><input name="q3" value="1" type="radio"> Bazen</label><label><input name="q3" value="0" type="radio"> Zorlanırım</label></div><div class="quiz-question"><strong>4. Çalışma sırasında düzenli mola verir misin?</strong><label><input name="q4" value="2" type="radio" required> Evet, düzenli</label><label><input name="q4" value="1" type="radio"> Ara sıra</label><label><input name="q4" value="0" type="radio"> Genellikle vermem</label></div><div class="quiz-question"><strong>5. Çalışma ortamın dikkatini toplamaya uygun mu?</strong><label><input name="q5" value="2" type="radio" required> Genellikle uygun</label><label><input name="q5" value="1" type="radio"> Kısmen</label><label><input name="q5" value="0" type="radio"> Pek uygun değil</label></div><button type="submit">Sonucumu Gör</button></form><div id="quizResult" class="result"></div></div></section>
+<section class="page" id="stats"><div class="panel"><h2>📊 Çalışma İstatistikleri</h2><p>Kaydedilen çalışma oturumlarının haftalık görünümü.</p><div class="chart" id="chart2"></div><div class="metrics" style="margin-top:20px"><div class="metric"><div class="metric-icon">◷</div><div><small>Bugün</small><strong id="statToday">0 dk</strong></div></div><div class="metric"><div class="metric-icon">🏆</div><div><small>Toplam oturum</small><strong id="sessionCount">0</strong></div></div></div></div></section>
+<section class="page" id="settings"><div class="panel"><h2>⚙ Ayarlar</h2><div class="settings-row"><span>Çalışma süresi</span><select id="workDuration3"><option value="25">25 dakika</option><option value="40">40 dakika</option><option value="50">50 dakika</option></select></div><div class="settings-row"><span>Mola süresi</span><select id="breakDuration3"><option value="5">5 dakika</option><option value="10">10 dakika</option><option value="15">15 dakika</option></select></div><p class="small">Çalışma kayıtları ve hedefler bu tarayıcıda saklanır. Başka cihazlarla paylaşılmaz.</p><button class="secondary" id="clearData">Verileri sıfırla</button></div></section>
+</main></div>
+
+<script>
+(function(){
+  const el = id => document.getElementById(id);
+  const ACCOUNT_KEY = 'dp_demo_account_v1';
+  const SESSION_KEY = 'dp_demo_session_v1';
+  const notice = el('authNotice');
+  function showNotice(message, success=false){notice.textContent=message;notice.classList.toggle('success',success);notice.style.display='block';}
+  function clearNotice(){notice.textContent='';notice.style.display='none';notice.classList.remove('success');}
+  function setAuthMode(mode){
+    clearNotice();
+    const login = mode === 'login';
+    el('loginPanel').style.display = login ? 'block' : 'none';
+    el('signupPanel').style.display = login ? 'none' : 'block';
+    el('loginTab').classList.toggle('active',login);
+    el('signupTab').classList.toggle('active',!login);
+    el('loginTab').setAttribute('aria-selected',String(login));
+    el('signupTab').setAttribute('aria-selected',String(!login));
+  }
+  function getAccount(){try{return JSON.parse(localStorage.getItem(ACCOUNT_KEY)||'null')}catch{return null}}
+  function bytesToHex(bytes){return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('')}
+  function hexToBytes(hex){return new Uint8Array((hex.match(/.{1,2}/g)||[]).map(x=>parseInt(x,16)))}
+  async function passwordHash(password,saltHex){
+    if(!window.crypto || !crypto.subtle) throw new Error('Şifreleme özelliği kullanılamıyor. Siteyi HTTPS üzerinden açıp tekrar dene.');
+    const salt = saltHex ? hexToBytes(saltHex) : crypto.getRandomValues(new Uint8Array(16));
+    const key = await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},key,256);
+    return {hash:bytesToHex(new Uint8Array(bits)),salt:bytesToHex(salt)};
+  }
+  function enterApp(account){
+    localStorage.setItem(SESSION_KEY,account.email);
+    el('authScreen').style.display='none';
+    el('appLayout').classList.add('authenticated');
+    el('greeting').textContent='Merhaba, '+account.name+'! 👋';
+    el('accountLabel').textContent=account.name+' · '+account.grade;
+  }
+  function leaveApp(){
+    localStorage.removeItem(SESSION_KEY);
+    el('appLayout').classList.remove('authenticated');
+    el('authScreen').style.display='grid';
+    el('loginPassword').value='';
+    setAuthMode('login');
+  }
+  el('loginTab').addEventListener('click',()=>setAuthMode('login'));
+  el('signupTab').addEventListener('click',()=>setAuthMode('signup'));
+  el('goSignup').addEventListener('click',()=>setAuthMode('signup'));
+  el('goLogin').addEventListener('click',()=>setAuthMode('login'));
+  el('signupPanel').addEventListener('submit',async event=>{
+    event.preventDefault();clearNotice();
+    const name=el('signupName').value.trim();
+    const email=el('signupEmail').value.trim().toLowerCase();
+    const grade=el('signupGrade').value;
+    const password=el('signupPassword').value;
+    const confirm=el('signupConfirm').value;
+    if(name.length<2){showNotice('Lütfen en az 2 karakterli bir ad gir.');return;}
+    if(password.length<8){showNotice('Şifren en az 8 karakter olmalı.');return;}
+    if(password!==confirm){showNotice('Girdiğin şifreler birbiriyle eşleşmiyor.');return;}
+    if(getAccount()){showNotice('Bu tarayıcıda zaten bir demo hesabı var. Giriş Yap sekmesini kullan.');return;}
+    const submit=el('signupPanel').querySelector('button[type="submit"]');submit.disabled=true;submit.textContent='Hesap oluşturuluyor…';
+    try{
+      const derived=await passwordHash(password);
+      const account={name,email,grade,passwordHash:derived.hash,salt:derived.salt,createdAt:new Date().toISOString()};
+      localStorage.setItem(ACCOUNT_KEY,JSON.stringify(account));
+      el('signupPassword').value='';el('signupConfirm').value='';
+      enterApp(account);
+    }catch(error){showNotice(error.message||'Hesap oluşturulurken bir hata oluştu.');}
+    finally{submit.disabled=false;submit.textContent='Hesap Oluştur →';}
+  });
+  el('loginPanel').addEventListener('submit',async event=>{
+    event.preventDefault();clearNotice();
+    const account=getAccount();
+    if(!account){showNotice('Bu tarayıcıda henüz hesap yok. Önce Üye Ol bölümünden hesap oluştur.');return;}
+    const email=el('loginEmail').value.trim().toLowerCase();
+    const password=el('loginPassword').value;
+    if(email!==account.email){showNotice('Bu e-posta adresiyle kayıtlı bir hesap bulunamadı.');return;}
+    const submit=el('loginPanel').querySelector('button[type="submit"]');submit.disabled=true;submit.textContent='Kontrol ediliyor…';
+    try{
+      const derived=await passwordHash(password,account.salt);
+      if(derived.hash!==account.passwordHash){showNotice('Şifre hatalı. Tekrar kontrol et.');return;}
+      enterApp(account);
+    }catch(error){showNotice(error.message||'Giriş yapılırken bir hata oluştu.');}
+    finally{submit.disabled=false;submit.textContent='Giriş Yap →';}
+  });
+  el('logoutBtn').addEventListener('click',leaveApp);
+  const account=getAccount();
+  const session=localStorage.getItem(SESSION_KEY);
+  if(account && session===account.email){enterApp(account);}else{el('authScreen').style.display='grid';el('appLayout').classList.remove('authenticated');}
+})();
+</script>
+
+<script>
+const $=id=>document.getElementById(id);let tasks=JSON.parse(localStorage.getItem('dp_tasks')||'[{"text":"Matematik çalışması","done":false},{"text":"Fizik tekrarı","done":false},{"text":"Kitap okuma","done":false}]');let sessions=JSON.parse(localStorage.getItem('dp_sessions')||'[]');let seconds=25*60,work=25,breakM=5,interval=null,isBreak=false;
+function save(){localStorage.setItem('dp_tasks',JSON.stringify(tasks));localStorage.setItem('dp_sessions',JSON.stringify(sessions))}function fmt(n){return n<10?'0'+n:n}function clockText(){return fmt(Math.floor(seconds/60))+':'+fmt(seconds%60)}function updateClock(){ $('clock').textContent=clockText();$('clock2').textContent=clockText();$('timerLabel').textContent=isBreak?'Mola zamanı':'Çalışma zamanı';$('timerLabel2').textContent=isBreak?'Mola zamanı':'Çalışma zamanı'}function startTimer(){if(interval)return;interval=setInterval(()=>{seconds--;updateClock();if(seconds<=0){clearInterval(interval);interval=null;if(!isBreak){sessions.push({date:new Date().toISOString().slice(0,10),minutes:work});save();renderStats();isBreak=true;seconds=breakM*60;alert('Çalışma oturumu tamamlandı! Mola zamanı.');}else{isBreak=false;seconds=work*60;alert('Mola bitti. Yeni bir çalışma oturumuna hazır mısın?');}updateClock()}},1000)}function pauseTimer(){clearInterval(interval);interval=null}function resetTimer(){pauseTimer();isBreak=false;seconds=work*60;updateClock()}['start','start2'].forEach(id=>$(id).onclick=startTimer);['pause','pause2'].forEach(id=>$(id).onclick=pauseTimer);['reset','reset2'].forEach(id=>$(id).onclick=resetTimer);
+function renderTasks(){let html=tasks.map((t,i)=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})"><span>${escapeHtml(t.text)}</span><button class="secondary" style="padding:5px 9px" onclick="removeTask(${i})">×</button></div>`).join('');$('tasks').innerHTML=html;$('tasks2').innerHTML=html;let summary=`${tasks.filter(t=>t.done).length}/${tasks.length} hedef tamamlandı`; $('taskSummary').textContent=summary;$('taskSummary2').textContent=summary}function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}window.toggleTask=i=>{tasks[i].done=!tasks[i].done;save();renderTasks()};window.removeTask=i=>{tasks.splice(i,1);save();renderTasks()};function addTask(input){if(input.value.trim()){tasks.push({text:input.value.trim(),done:false});input.value='';save();renderTasks()}}$('addTask').onclick=()=>addTask($('taskInput'));$('addTask2').onclick=()=>addTask($('taskInput2'));
+function minutesToday(){let today=new Date().toISOString().slice(0,10);return sessions.filter(s=>s.date===today).reduce((a,s)=>a+s.minutes,0)}function renderChart(target){let days=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],now=new Date(),monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));let vals=days.map((d,i)=>{let date=new Date(monday);date.setDate(monday.getDate()+i);let key=date.toISOString().slice(0,10);return sessions.filter(s=>s.date===key).reduce((a,s)=>a+s.minutes,0)}),max=Math.max(60,...vals);$(target).innerHTML=days.map((d,i)=>`<div class="bar-wrap"><div class="bar" title="${vals[i]} dk" style="height:${Math.max(4,vals[i]/max*130)}px"></div><small>${d}</small></div>`).join('')}function renderStats(){let today=minutesToday(),total=sessions.reduce((a,s)=>a+s.minutes,0);$('todayMetric').textContent=today+' dk';$('weekMetric').textContent=total+' dk';$('statToday').textContent=today+' dk';$('sessionCount').textContent=sessions.length;$('scoreMetric').textContent=sessions.length?Math.min(100,Math.round(50+sessions.length*5))+' / 100':'— / 100';renderChart('chart');renderChart('chart2')}window.breakTip=t=>{$('breakMessage').textContent=t};
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));$(p).classList.add('show');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='stats')renderChart('chart2')}window.showPage=showPage;document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));$('quiz').onsubmit=e=>{e.preventDefault();let score=0;for(let i=1;i<=5;i++)score+=Number(new FormData(e.target).get('q'+i));let pct=Math.round(score/10*100),msg=pct>=80?'Çalışma alışkanlıkların odaklanmayı destekliyor. Bu düzeni sürdür!':pct>=50?'İyi bir başlangıç! Hedeflerini netleştirmek ve dikkat dağıtıcıları azaltmak yardımcı olabilir.':'Küçük değişikliklerle başlayabilirsin: çalışma hedefi belirle, telefonunu uzaklaştır ve kısa molalar planla.';$('quizResult').style.display='block';$('quizResult').innerHTML=`<strong>Öz değerlendirme puanın: ${pct}/100</strong><p>${msg}</p><small>Bu puan tanı niteliğinde değildir; yanıtlarına dayalı basit bir alışkanlık özeti sunar.</small>`;$('scoreMetric').textContent=pct+' / 100'};
+function setDurations(w,b){work=Number(w);breakM=Number(b);if(!interval){seconds=work*60;isBreak=false;updateClock()}}$('workDuration').onchange=()=>setDurations($('workDuration').value,$('breakDuration').value);$('breakDuration').onchange=()=>setDurations($('workDuration').value,$('breakDuration').value);$('workDuration3').onchange=()=>{ $('workDuration').value=$('workDuration3').value;setDurations($('workDuration3').value,$('breakDuration3').value)};$('breakDuration3').onchange=()=>{ $('breakDuration').value=$('breakDuration3').value;setDurations($('workDuration3').value,$('breakDuration3').value)};$('clearData').onclick=()=>{if(confirm('Çalışma kayıtlarını ve görevleri sıfırlamak istiyor musun?')){tasks=[];sessions=[];save();renderTasks();renderStats()}};renderTasks();renderStats();updateClock();
+</script></body></html>
